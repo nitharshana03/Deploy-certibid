@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -64,8 +65,8 @@ public class TransactionController {
     }
 
     @PostMapping("/api/v1/payments/emd")
-    public ResponseEntity<TransactionResponse> processEmdPayment(@Valid @RequestBody PaymentEmdRequest request) {
-        TransactionResponse response = transactionService.processEmdPayment(request);
+    public ResponseEntity<Map<String, Object>> processEmdPayment(@Valid @RequestBody PaymentEmdRequest request) {
+        Map<String, Object> response = transactionService.payEmd(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 

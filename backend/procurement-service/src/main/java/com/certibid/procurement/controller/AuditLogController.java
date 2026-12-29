@@ -33,7 +33,7 @@ public class AuditLogController {
                         .resourceId(log.getResourceId())
                         .details(log.getDetails())
                         .ipAddress(log.getIpAddress())
-                        .timestamp(log.getTimestamp() != null ? log.getTimestamp().toString() : null)
+                        .timestamp(log.getTimestamp())
                         .build()
         ).collect(Collectors.toList());
 

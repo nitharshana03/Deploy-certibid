@@ -22,7 +22,8 @@ public class NotificationController {
     public ResponseEntity<List<NotificationResponse>> getNotifications(
             @RequestHeader(value = "X-User-Id", required = false) String userId) {
         List<Notification> list = (userId != null && !userId.isBlank()) ?
-                notificationRepository.findByUserId(userId) : notificationRepository.findAll();
+                notificationRepository.findByUserIdOrderByTimestampDesc(userId) :
+                notificationRepository.findAllByOrderByTimestampDesc();
 
         List<NotificationResponse> responses = list.stream().map(n ->
                 NotificationResponse.builder()
@@ -32,7 +33,7 @@ public class NotificationController {
                         .message(n.getMessage())
                         .type(n.getType())
                         .isRead(n.getIsRead())
-                        .createdAt(n.getCreatedAt() != null ? n.getCreatedAt().toString() : null)
+                        .timestamp(n.getTimestamp())
                         .build()
         ).collect(Collectors.toList());
 
@@ -54,7 +55,7 @@ public class NotificationController {
                 .message(updated.getMessage())
                 .type(updated.getType())
                 .isRead(updated.getIsRead())
-                .createdAt(updated.getCreatedAt() != null ? updated.getCreatedAt().toString() : null)
+                .timestamp(updated.getTimestamp())
                 .build());
     }
 }

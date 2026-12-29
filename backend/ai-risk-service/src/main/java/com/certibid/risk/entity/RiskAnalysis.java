@@ -49,6 +49,12 @@ public class RiskAnalysis {
 
     private String status; // PENDING, IN_PROGRESS, COMPLETED, FAILED
 
+    private Boolean isEscalated;
+    private String escalatedTo;
+    private String escalatedBy;
+    @Column(columnDefinition = "TEXT")
+    private String escalationNotes;
+
     private String aiProvider;
     private String aiModel;
     private Boolean aiGenerated;

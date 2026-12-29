@@ -28,7 +28,7 @@ services:
       - key: MYSQL_AUTH_DB
         value: certibid_auth_db
       - key: MYSQL_SSL_MODE
-        value: REQUIRED
+        value: VERIFY_IDENTITY
       - key: SPRING_DATASOURCE_USERNAME
         sync: false
       - key: SPRING_DATASOURCE_PASSWORD
@@ -51,7 +51,7 @@ services:
       - key: MYSQL_PROCUREMENT_DB
         value: certibid_procurement_db
       - key: MYSQL_SSL_MODE
-        value: REQUIRED
+        value: VERIFY_IDENTITY
       - key: SPRING_DATASOURCE_USERNAME
         sync: false
       - key: SPRING_DATASOURCE_PASSWORD
@@ -74,7 +74,7 @@ services:
       - key: MYSQL_RISK_DB
         value: certibid_risk_db
       - key: MYSQL_SSL_MODE
-        value: REQUIRED
+        value: VERIFY_IDENTITY
       - key: SPRING_DATASOURCE_USERNAME
         sync: false
       - key: SPRING_DATASOURCE_PASSWORD

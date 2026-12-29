@@ -5,7 +5,7 @@ spring:
   application:
     name: ai-risk-service
   datasource:
-    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_RISK_DB:certibid_risk_db}?createDatabaseIfNotExist=true&sslMode=${MYSQL_SSL_MODE:PREFERRED}&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_RISK_DB:certibid_risk_db}?createDatabaseIfNotExist=true&sslMode=${MYSQL_SSL_MODE:PREFERRED}&enabledTLSProtocols=TLSv1.2,TLSv1.3&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: ${SPRING_DATASOURCE_USERNAME:${MYSQL_USER:root}}
     password: ${SPRING_DATASOURCE_PASSWORD:${MYSQL_PASSWORD:rootpassword}}
     driver-class-name: com.mysql.cj.jdbc.Driver

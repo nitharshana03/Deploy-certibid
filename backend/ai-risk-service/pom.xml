@@ -8,7 +8,7 @@
     <artifactId>ai-risk-service</artifactId>
     <version>1.0.0</version>
     <name>ai-risk-service</name>
-    <description>CertiBid AI - AI Risk & Anomaly Analysis Microservice</description>
+    <description>CertiBid AI - AI Risk &amp; Anomaly Analysis Microservice</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>

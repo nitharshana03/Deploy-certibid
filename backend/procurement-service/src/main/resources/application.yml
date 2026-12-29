@@ -1,14 +1,18 @@
 server:
-  port: 8082
+  port: ${PORT:8082}
 
 spring:
   application:
     name: procurement-service
   datasource:
-    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/certibid_procurement_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-    username: ${SPRING_DATASOURCE_USERNAME:root}
-    password: ${SPRING_DATASOURCE_PASSWORD:rootpassword}
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_PROCUREMENT_DB:certibid_procurement_db}?createDatabaseIfNotExist=true&sslMode=${MYSQL_SSL_MODE:PREFERRED}&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${SPRING_DATASOURCE_USERNAME:${MYSQL_USER:root}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${MYSQL_PASSWORD:rootpassword}}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
+      connection-timeout: 30000
   jpa:
     hibernate:
       ddl-auto: update
@@ -20,6 +24,9 @@ spring:
     multipart:
       max-file-size: 50MB
       max-request-size: 50MB
+
+ai-risk-service:
+  url: ${AI_RISK_SERVICE_URL:http://localhost:8083}
 
 file:
   upload-dir: ./uploads

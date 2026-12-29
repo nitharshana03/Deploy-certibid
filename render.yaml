@@ -1,6 +1,7 @@
 services:
+  # 1. Frontend Web App (Node.js + Express proxy to API Gateway)
   - type: web
-    name: deploy-certibid
+    name: certibid-frontend
     runtime: node
     plan: free
     buildCommand: npm install --include=dev && npm run build
@@ -9,3 +10,95 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: API_GATEWAY_URL
+        sync: false
+
+  # 2. Auth Microservice (Spring Boot + Aiven MySQL)
+  - type: web
+    name: certibid-auth-service
+    runtime: docker
+    plan: free
+    rootDir: backend/auth-service
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        sync: false
+      - key: MYSQL_AUTH_DB
+        value: certibid_auth_db
+      - key: MYSQL_SSL_MODE
+        value: REQUIRED
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+  # 3. Procurement Microservice (Spring Boot + Aiven MySQL)
+  - type: web
+    name: certibid-procurement-service
+    runtime: docker
+    plan: free
+    rootDir: backend/procurement-service
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        sync: false
+      - key: MYSQL_PROCUREMENT_DB
+        value: certibid_procurement_db
+      - key: MYSQL_SSL_MODE
+        value: REQUIRED
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: AI_RISK_SERVICE_URL
+        sync: false
+
+  # 4. AI Risk Microservice (Spring Boot + Aiven MySQL + optional Gemini)
+  - type: web
+    name: certibid-ai-risk-service
+    runtime: docker
+    plan: free
+    rootDir: backend/ai-risk-service
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        sync: false
+      - key: MYSQL_RISK_DB
+        value: certibid_risk_db
+      - key: MYSQL_SSL_MODE
+        value: REQUIRED
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: PROCUREMENT_SERVICE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+
+  # 5. API Gateway (Spring Cloud Gateway)
+  - type: web
+    name: certibid-api-gateway
+    runtime: docker
+    plan: free
+    rootDir: backend/api-gateway
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: AUTH_SERVICE_URL
+        sync: false
+      - key: PROCUREMENT_SERVICE_URL
+        sync: false
+      - key: AI_RISK_SERVICE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
